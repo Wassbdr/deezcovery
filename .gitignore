@@ -1,0 +1,27 @@
+# Données Deezer : réservées au hackathon, jamais dans git
+data/
+*.parquet
+*.csv
+*.npy
+*.npz
+*.arrow
+*.feather
+
+# Secrets
+.env
+.env.*
+secrets*
+tokens*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Divers
+.DS_Store
+*.log
