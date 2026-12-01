@@ -1,17 +1,17 @@
-# Deezcovery — continuation de playlists
+# Deezcovery : continuation de playlists
 
-![Deviner les 50 morceaux qui manquent — 0,213, 1er à la clôture](docs/img/01-titre.png)
+![Deviner les 50 morceaux qui manquent : 0,213, 1er du public à la clôture](docs/img/01-titre.png)
 
-**Data Challenge du hackathon Deezer × Unaite (Paris, 28-29 novembre 2026).** On voit le début d'une playlist, il faut deviner les 50 morceaux qui suivent, classés. En 24 heures de code, seul sur cette piste, je suis passé d'une première soumission à 0,172 à **0,213 au classement public, premier seul à la clôture**, devant 0,211 et 0,210.
+**Data Challenge du hackathon Deezer x Unaite (Paris, 28-29 novembre 2026).** On voit le début d'une playlist, il faut deviner les 50 morceaux qui suivent, classés. Seul sur la piste Data Challenge (au sein d'une équipe Deezcovery de 3), je suis passé en 24 heures d'une première soumission à 0,172 à **1er du leaderboard public à la clôture (0,213, devant 0,211 et 0,210), et 2e au classement final**.
 
 | | |
 |---|---|
-| **Score public final** | **0,213** (NDCG@50 0,259 · Recall@50 0,181), 1er à la clôture |
+| **Résultat** | **1er du leaderboard public à la clôture (0,213 : NDCG@50 0,259, Recall@50 0,181), 2e au classement final** |
 | **Données** | ~1 million de playlists, 8,3 millions de morceaux, 7 128 playlists de test |
-| **Chaîne finale** | 8,3 M morceaux → 1 000 candidats → 256 présélectionnés → 50 proposés |
-| **Modèles** | voisinage de playlists, EASE, 1 + 18 transformers « début → suite », 12 encodeurs contrastifs, LightGBM `lambdarank`, 54 réseaux par liste |
-| **Validation** | 4 jeux de 10 000 requêtes construits comme le test, bootstrap apparié, contrôle fermé qui a prédit le public au millième près |
-| **Code** | ~19 000 lignes de Python écrites pendant le hackathon, 263 scripts d'étapes |
+| **Chaîne finale** | 8,3 M morceaux -> 1 000 candidats -> 256 présélectionnés -> 50 proposés |
+| **Modèles** | voisinage de playlists, EASE, 1 + 18 transformers « début -> suite », 12 encodeurs contrastifs, LightGBM `lambdarank`, 54 réseaux par liste |
+| **Validation** | 4 jeux de 10 000 requêtes construits comme le test, bootstrap apparié, contrôle fermé qui a prédit le score public deux fois de suite (0,2133 estimé -> 0,212 obtenu ; 0,2139 estimé -> 0,213 obtenu) |
+| **Code** | ~19 000 lignes de Python et 263 scripts produits en 24 h via un pipeline d'agents IA que j'ai conçu et piloté (décisions, validation et arbitrages humains) |
 
 ## Le problème
 
@@ -53,7 +53,7 @@ Aux rangs 41 à 50 de notre liste, 11 % des morceaux proposés sont bons ; hors 
 | `f20` | Réseaux par liste, deuxième génération | 0,2053 | 0,2101 | 0,210 |
 | `f23` | Passage de 500 à 1 000 candidats | 0,2077 | 0,2127 | |
 | `f24` | Masquage de la moitié des candidats à l'entraînement | 0,2082 | 0,2133 | 0,212 |
-| **`f24Rw`** | **Réentraînement final, 20 % de données en plus** | — | **0,2139** | **0,213** |
+| **`f24Rw`** | **Réentraînement final, 20 % de données en plus** | n/a | **0,2139** | **0,213** |
 
 Le tableau complet des finalistes est dans [`docs/solution.md`](docs/solution.md).
 

@@ -2,7 +2,7 @@
 
 Wassim Badraoui, équipe Deezcovery, hackathon Deezer × Unaite des 28 et 29 novembre 2026.
 
-**Résultat : 0,213 au classement public à la clôture** (NDCG@50 0,259, Recall@50 0,181), premier devant 0,211 et 0,210.
+**Résultat : 1er du leaderboard public à la clôture (0,213 : NDCG@50 0,259, Recall@50 0,181, devant 0,211 et 0,210), et 2e au classement final** (seul sur la piste Data Challenge, équipe Deezcovery de 3).
 
 ## 1. Le problème
 
@@ -80,7 +80,7 @@ Ces pistes ont été testées avec la même méthode et n'ont rien apporté de s
 - **Découpage** : les playlists d'entraînement sont séparées en une base (865 000), un jeu d'entraînement des re-rangeurs (100 000 requêtes) et quatre jeux de 10 000 requêtes construits comme le test : `dev`, `dev_uniform`, `holdout` et `lock`.
 - **Comparaison appariée** : chaque idée est comparée à la meilleure chaîne sur les mêmes playlists. Elle est gardée si l'intervalle à 90 % du gain reste au-dessus de zéro (`dc/harness.py`).
 - **Jeu de contrôle** : `holdout` n'est ouvert qu'une fois par finaliste, jamais pour choisir entre deux idées.
-- **Vérification a posteriori** : deux fois de suite, le jeu de contrôle a annoncé le score public au millième près : 0,2133 pour 0,212, puis 0,2139 pour 0,213.
+- **Vérification a posteriori** : le jeu de contrôle a prédit le score public deux fois de suite (0,2133 estimé -> 0,212 obtenu ; 0,2139 estimé -> 0,213 obtenu).
 
 ![La méthode](img/06-methode.png)
 
@@ -90,7 +90,7 @@ En explorant les fichiers, j'ai constaté que le fichier de test est trié par n
 
 ## 8. Pipeline de développement et de tests
 
-Pour livrer cette chaîne seul en 24 heures, j'ai monté un pipeline de développement agentique : des chantiers parallèles qui écrivent tous dans un format de fichiers commun, chacun testé avant d'être branché.
+Pour livrer cette chaîne (~19 000 lignes de Python et 263 scripts) seul sur la piste en 24 heures, j'ai conçu et piloté un pipeline d'agents IA (décisions, validation et arbitrages humains) structuré en chantiers parallèles qui écrivent tous dans un format de fichiers commun, chacun testé avant d'être branché.
 
 - **Chaîne principale** : candidats, features, re-rangeurs, finalistes et dépôts (`dc/`, `scripts/`) ;
 - **exploration** : nouveaux leviers, mesures, relectures du chemin qui fabrique le CSV (`explore/`) ;
