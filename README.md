@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | **Résultat** | **1er du leaderboard public à la clôture (0,213 : NDCG@50 0,259, Recall@50 0,181), 2e au classement final** |
-| **Données** | ~1 million de playlists, 8,3 millions de morceaux, 7 128 playlists de test |
+| **Données** | ~1 million de playlists, 8,3 millions de morceaux, 7 128 playlists de test (7 000 notées et 128 de contrôle) |
 | **Chaîne finale** | 8,3 M morceaux -> 1 000 candidats -> 256 présélectionnés -> 50 proposés |
 | **Modèles** | voisinage de playlists, EASE, 1 + 18 transformers « début -> suite », 12 encodeurs contrastifs, LightGBM `lambdarank`, 54 réseaux par liste |
 | **Validation** | 3 jeux de 10 000 requêtes et un de 5 000, construits comme le test, bootstrap apparié, contrôle fermé qui a prédit le score public deux fois de suite (0,2133 estimé -> 0,212 obtenu ; 0,2139 estimé -> 0,213 obtenu) |
