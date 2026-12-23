@@ -90,11 +90,12 @@ Elle ajoute à la chaîne courte les scoreurs appris, quatre générations de r�
 
 ```bash
 # depuis data_challenge/, PYTHONPATH=$PWD ; « m8 » est le run produit par la chaîne courte
+mkdir -p submissions
 uv run python -m dc.make_csv m8 submissions/ma_soumission.csv
 uv run python validate_submission.py submissions/ma_soumission.csv
 ```
 
-Pour le dépôt final, le run s'appelle `f24Rw` : `uv run python -m dc.make_csv f24Rw submissions/2026-11-29_f24Rw_refit.csv`.
+Pour le dépôt final, le run s'appelle `f24Rw` : `mkdir -p submissions && uv run python -m dc.make_csv f24Rw submissions/2026-11-29_f24Rw_refit.csv`.
 
 ## À savoir
 
