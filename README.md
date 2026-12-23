@@ -38,7 +38,9 @@ bash data_challenge/demo.sh
 
 La démo fabrique des playlists synthétiques ([`synth.py`](data_challenge/dc/synth.py)), puis lance la chaîne courte en réduit : candidats, signaux, LightGBM, CSV, contrôle de format, score avec `evaluate.py`. **Ce score ne dit rien de la qualité sur de vraies playlists** : il montre seulement que la chaîne tourne de bout en bout.
 
-Mesure sur une version réduite (`SYN_PLAYLISTS=10000 SYN_TRACKS=15000 bash data_challenge/demo.sh`) : 18 minutes et 0,8 Go pour le plus gros processus, sur un portable AMD Ryzen 5 5600H (12 threads, WSL2) déjà très chargé par d'autres calculs et lancée avec `nice -n 19`. La taille par défaut (20 000 playlists, 30 000 morceaux) n'a pas été chronométrée jusqu'au bout.
+Par défaut, la démo est petite : 10 000 playlists d'entraînement, 15 000 morceaux et 700 playlists de test (7 000 dans le challenge). Les variables `SYN_PLAYLISTS`, `SYN_TRACKS` et `SYN_TEST` changent ces tailles.
+
+Mesure de `bash data_challenge/demo.sh` : 525 s (un peu moins de 9 minutes), dont 368 s de temps processeur, et 0,4 Go pour le plus gros processus. Machine : portable AMD Ryzen 5 5600H (12 threads, WSL2), démo lancée avec `nice -n 19` pendant que d'autres calculs tournaient (charge entre 25 et 35). La durée sur une machine au repos n'a pas été mesurée. Au premier lancement, `uv` télécharge en plus environ 210 Mo de paquets.
 
 Les autres commandes :
 
