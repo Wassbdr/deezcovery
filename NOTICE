@@ -1,0 +1,6 @@
+The MIT license in LICENSE applies to the code written for this repository by Wassim Badraoui.
+
+It does not apply to:
+- data_challenge/evaluate.py: the evaluation script provided by the hackathon organisers (Deezer x Unaite);
+- data_challenge/scripts/download-datasets.py: the dataset download tool of the hackathon platform;
+- the Deezer dataset, reserved to the participants and not part of this repository.
