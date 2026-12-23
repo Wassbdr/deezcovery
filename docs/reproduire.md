@@ -27,6 +27,10 @@ deezcovery/
 
 Tout ce que la chaîne produit s'écrit sous `data/` (ignoré par git).
 
+## Sans les données : la démo
+
+`bash data_challenge/demo.sh` rejoue la chaîne courte en réduit sur des données synthétiques (voir le [README](../README.md#démarrage-rapide)). Son score ne dit rien de la qualité sur de vraies playlists.
+
 ## 1. Prétraitement
 
 ```bash
@@ -45,7 +49,7 @@ uv run python -m dc.build_scale
 
 ### Chaîne courte : candidats, signaux, LightGBM
 
-Elle tourne sur une seule machine sans GPU, avec beaucoup de mémoire vive. Un mélange de ce modèle a obtenu 0,198 au classement public.
+Elle tourne sur une seule machine sans GPU, avec beaucoup de mémoire vive. Un mélange de ce modèle a obtenu 0,198 au classement public (mesuré pendant le hackathon, non reproductible sans les données).
 
 ```bash
 # depuis data_challenge/, PYTHONPATH=$PWD
