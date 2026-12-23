@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # Modal wave 1 on features v2: XGBoost and CatBoost on GPU (L40S), in parallel; then download predictions.
 export PATH="$HOME/.local/bin:$PATH"
-cd /home/wass/track2/Deezer_Hack/data_challenge
+cd $DC_ROOT/data_challenge
 M="uv run --with modal modal"
 $M volume ls deezcovery-dc /feats/v2 | grep -c npy
 $M run dc/modal_rank.py --name xgb_v2 --kind xgb > ../data/logs/modal_xgb_v2.log 2>&1 &

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # Laptop helper for the exploration branch's Modal app.
 #   bash explore/mx.sh deploy                         (re)deploy dc-explore with the current code
 #   bash explore/mx.sh run <name> "<command>" [big]   spawn a job on the deployed app (detached)
@@ -6,7 +7,7 @@
 #   bash explore/mx.sh put <local> <remote under /explore>
 #   bash explore/mx.sh ls [path]
 export PATH="$HOME/.local/bin:$PATH"
-cd /home/wass/track2/Deezer_Hack-explore/data_challenge
+cd $DC_ROOT/data_challenge
 M="uv run --no-project --with modal modal"
 case "$1" in
   deploy) $M deploy explore/modal_x.py 2>&1 | grep -iE "error|deployed" | tail -2; sleep 20 ;;

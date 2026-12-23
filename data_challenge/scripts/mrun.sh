@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # Laptop helpers for Modal jobs.
 #   bash scripts/mrun.sh start <script.sh> [--gpu]     deploy the app, then spawn the script on it (detached)
 #   bash scripts/mrun.sh log <name> [lines]            print the tail of /out/<name>.log from the volume
 #   bash scripts/mrun.sh ls [path]                     list a volume path
 #   bash scripts/mrun.sh applog [lines]                tail of the app logs
 export PATH="$HOME/.local/bin:$PATH"
-cd /home/wass/track2/Deezer_Hack/data_challenge
+cd $DC_ROOT/data_challenge
 M="uv run --with modal modal"
 case "$1" in
   start) shift

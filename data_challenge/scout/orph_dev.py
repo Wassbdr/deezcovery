@@ -1,8 +1,9 @@
 """S1 step (a): does the collaborative embedding of a rarely-seen track point at the playlist that contains it?
 Local analogue on `dev`: hidden tracks whose full-train frequency is 1 (this dev playlist is their only playlist).
 For each, rank of the true dev playlist among the 10 000 dev playlists by cosine(track, centroid of visible tracks)."""
+from pathlib import Path
 import numpy as np, pyarrow.parquet as pq, sys
-D = "/home/wass/track2/Deezer_Hack/data"
+D = str(Path(__file__).resolve().parents[2] / "data")
 SET = sys.argv[1] if len(sys.argv) > 1 else "dev"
 rng = np.random.default_rng(0)
 freq = pq.read_table(f"{D}/cache/tracks_dict.parquet", columns=["freq"]).column(0).to_numpy()

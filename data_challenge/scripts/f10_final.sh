@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # Finalist f10 = the Modal model m_lgb_v8b alone (run m8l_m_lgb_v8b), reference on title-only: holdout vs f9, CSV, validation.
 set -e
-R="bash /home/wass/track2/Deezer_Hack/data_challenge/run.sh"
+R="bash $DC_ROOT/data_challenge/run.sh"
 S="dev dev_uniform holdout test"
 CSV=data_challenge/submissions/2026-11-28_f10_modal_v8b.csv
 $R uv run python -m dc.compose_run f10 m_lgb_v8b ref_v0 title_only --sets $S > /dev/null

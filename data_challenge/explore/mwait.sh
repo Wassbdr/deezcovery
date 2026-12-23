@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # bash explore/mwait.sh <max minutes> <name> [<name> ...]   wait until every job log has its "exit" line, then print the [bench] lines
 export PATH="$HOME/.local/bin:$PATH"
-cd /home/wass/track2/Deezer_Hack-explore/data_challenge
+cd $DC_ROOT/data_challenge
 MAX=$1; shift
 T=$(mktemp -d)
 for i in $(seq 1 $((MAX * 2))); do

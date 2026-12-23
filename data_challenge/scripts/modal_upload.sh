@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # Upload re-ranker feature matrices (numeric features, integer ids, labels; no song ids, no raw data) to the Modal volume.
 set -e
 export PATH="$HOME/.local/bin:$PATH"
-cd /home/wass/track2/Deezer_Hack/data_challenge
+cd $DC_ROOT/data_challenge
 M="uv run --with modal modal"
 $M volume create deezcovery-dc 2>/dev/null || true
 VER=${VER:-v2}
