@@ -79,12 +79,14 @@ Ces pistes ont été testées avec la même méthode et n'ont rien apporté de s
 
 ## 6. Comment les gains ont été validés
 
-- **Découpage** : les playlists d'entraînement sont séparées en une base (865 000), un jeu d'entraînement des re-rangeurs (100 000 requêtes) trois jeux de 10 000 requêtes (`dev`, `dev_uniform`, `holdout`) et un de 5 000 (`lock`), construits comme le test.
+- **Découpage** : les playlists d'entraînement sont séparées en une base (865 000), un jeu d'entraînement des re-rangeurs (100 000 requêtes), trois jeux de 10 000 requêtes (`dev`, `dev_uniform`, `holdout`) et un de 5 000 (`lock`), construits comme le test.
 - **Comparaison appariée** : chaque idée est comparée à la meilleure chaîne sur les mêmes playlists. Elle est gardée si l'intervalle à 90 % du gain reste au-dessus de zéro (`dc/harness.py`).
 - **Jeu de contrôle** : `holdout` n'est ouvert qu'une fois par finaliste. Les variantes du réentraînement final ont été départagées sur `holdout`, faute de `dev` (il servait à l'entraînement) : 0,2139 peut donc être légèrement optimiste. Le score public obtenu, 0,213, reste la mesure indépendante.
 - **Vérification a posteriori** : le jeu de contrôle a prédit le score public deux fois de suite (0,2133 estimé -> 0,212 obtenu ; 0,2139 estimé -> 0,213 obtenu).
 
 ![La méthode](img/06-methode.png)
+
+*Slide présentée au hackathon. Une exception : les variantes du réentraînement final ont été départagées sur ce jeu.*
 
 ## 7. Une fuite trouvée et non utilisée
 

@@ -100,8 +100,6 @@ Un tableau plus détaillé, à partir de `f13a`, est dans [`docs/solution.md`](d
 
 ## La méthode : rien n'est déposé sans avoir été mesuré
 
-![Rien n'est déposé sans avoir été mesuré](docs/img/06-methode.png)
-
 - **Validation fidèle au test** : base de 865 000 playlists, 100 000 requêtes pour entraîner les re-rangeurs, trois jeux de 10 000 requêtes (`dev`, `dev_uniform`, `holdout`) et un de 5 000 (`lock`), qui reproduisent les six scénarios du test ([`split.py`](data_challenge/dc/split.py)).
 - **Comparaison appariée** : chaque idée affronte la meilleure chaîne sur les mêmes playlists ; elle est gardée si l'intervalle à 90 % du bootstrap reste au-dessus de zéro ([`harness.py`](data_challenge/dc/harness.py)).
 - **Un contrôle gardé fermé** : `holdout` n'est ouvert qu'une fois par finaliste. Résultat : 0,2133 annoncé pour 0,212 en public, puis 0,2139 pour 0,213. Les variantes du réentraînement final ont été départagées sur `holdout`, faute de `dev` (il servait à l'entraînement) : 0,2139 peut donc être légèrement optimiste. Le score public obtenu, 0,213, reste la mesure indépendante.
