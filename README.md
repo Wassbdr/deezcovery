@@ -1,5 +1,9 @@
 # Deezcovery : continuation de playlists
 
+> **In English:** code for the Deezer x Unaite Data Challenge (Paris, November 2026): guess the 50 tracks that continue a playlist.
+> A candidate generator and a stack of re-rankers. 1st on the public leaderboard at closing time (0.213), 2nd in the final ranking.
+> Deezer data is not included; `bash data_challenge/demo.sh` runs a reduced chain on synthetic data. The rest of this page is in French.
+
 ![Deviner les 50 morceaux qui manquent : 0,213, 1er du public à la clôture](docs/img/01-titre.png)
 
 **Data Challenge du hackathon Deezer x Unaite (Paris, 28-29 novembre 2026).** On voit le début d'une playlist, il faut deviner les 50 morceaux qui suivent, classés. Seul sur la piste Data Challenge (au sein d'une équipe Deezcovery de 3), je suis passé en 24 heures d'une première soumission à 0,172 à **1er du leaderboard public à la clôture (0,213, devant 0,211 et 0,210), et 2e au classement final**.
@@ -12,6 +16,39 @@
 | **Modèles** | voisinage de playlists, EASE, 1 + 18 transformers « début -> suite », 12 encodeurs contrastifs, LightGBM `lambdarank`, 54 réseaux par liste |
 | **Validation** | 4 jeux de 10 000 requêtes construits comme le test, bootstrap apparié, contrôle fermé qui a prédit le score public deux fois de suite (0,2133 estimé -> 0,212 obtenu ; 0,2139 estimé -> 0,213 obtenu) |
 | **Code** | ~19 000 lignes de Python et 263 scripts produits en 24 h via un pipeline d'agents IA que j'ai conçu et piloté (décisions, validation et arbitrages humains) |
+
+Les scores et les classements ont été mesurés pendant le hackathon, sur les données Deezer. Ces données et les fichiers de résultats ne sont pas dans ce dépôt : on ne peut pas les recalculer ici.
+
+Les deux comptes de la ligne « Code » se vérifient depuis la racine :
+
+```bash
+git ls-files '*.py' | xargs cat | wc -l              # lignes de Python
+git ls-files data_challenge/scripts | wc -l          # fichiers de scripts/
+```
+
+## Démarrage rapide
+
+Il faut Linux (ou WSL), Python 3.12 et [uv](https://docs.astral.sh/uv/). Pas de GPU, pas de clé, pas de donnée Deezer.
+
+```bash
+git clone https://github.com/Wassbdr/deezcovery
+cd deezcovery
+bash data_challenge/demo.sh
+```
+
+La démo fabrique des playlists synthétiques ([`synth.py`](data_challenge/dc/synth.py)), puis lance la chaîne courte en réduit : candidats, signaux, LightGBM, CSV, contrôle de format, score avec `evaluate.py`. **Ce score ne dit rien de la qualité sur de vraies playlists** : il montre seulement que la chaîne tourne de bout en bout.
+
+Mesure sur une version réduite (`SYN_PLAYLISTS=10000 SYN_TRACKS=15000 bash data_challenge/demo.sh`) : 18 minutes et 0,8 Go pour le plus gros processus, sur un portable AMD Ryzen 5 5600H (12 threads, WSL2) déjà très chargé par d'autres calculs et lancée avec `nice -n 19`. La taille par défaut (20 000 playlists, 30 000 morceaux) n'a pas été chronométrée jusqu'au bout.
+
+Les autres commandes :
+
+```bash
+cd data_challenge
+uv run --frozen pytest              # tests, dont la démo complète
+bash scripts/reproduce_final.sh     # affiche les étapes de la chaîne finale, sans rien lancer
+```
+
+La chaîne finale demande les données Deezer et deux machines à 2 GPU : voir [`docs/reproduire.md`](docs/reproduire.md).
 
 ## Le problème
 
@@ -91,6 +128,7 @@ Le calcul lourd a tourné sur deux machines AWS Spot (2 × 96 Go de VRAM chacune
 ```
 deezcovery/
 ├── README.md                  cette page
+├── LICENSE, NOTICE            MIT, et ce qu'elle ne couvre pas
 ├── docs/
 │   ├── solution.md            la solution en détail
 │   ├── reproduire.md          prétraitement, entraînement, CSV : commandes
@@ -102,21 +140,17 @@ deezcovery/
     ├── explore/               analyses et prototypes d'exploration
     ├── scout/                 sondes indépendantes
     ├── eda/                   exploration des données, cache, premières baselines
+    ├── demo.sh, demo_eval.py  la chaîne courte sur données synthétiques
+    ├── tests/                 tests (pytest)
     ├── evaluate.py            évaluation officielle (fournie par les organisateurs)
     ├── validate_submission.py contrôle de format avant chaque dépôt
     └── pyproject.toml, uv.lock
 ```
 
-## Démarrage rapide
-
-```bash
-cd data_challenge && uv sync && export PYTHONPATH=$PWD
-uv run python -m dc.harness score <run> --vs ref_v0          # score local d'un run, par scénario
-bash scripts/reproduce_final.sh                              # ordre des étapes de la chaîne finale
-```
-
-Le détail, de la donnée brute au CSV validé, est dans [`docs/reproduire.md`](docs/reproduire.md).
-
 ## Données
 
 Le jeu de données Deezer était réservé aux participants du hackathon : **aucune donnée, aucun CSV de soumission et aucun secret ne figure dans ce dépôt**. Pour relancer la chaîne, placez les fichiers dans `data/` à la racine (voir [`docs/reproduire.md`](docs/reproduire.md)).
+
+## Licence
+
+Le code de Wassim Badraoui est sous [licence MIT](LICENSE). Elle ne couvre ni les données Deezer (absentes du dépôt), ni `data_challenge/evaluate.py`, fourni par les organisateurs. Détails dans [`NOTICE`](NOTICE).
