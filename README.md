@@ -94,7 +94,7 @@ Aux rangs 41 à 50 de notre liste, 11 % des morceaux proposés sont bons ; hors 
 | `f24` | Masquage de la moitié des candidats à l'entraînement | 0,2082 | 0,2133 | 0,212 |
 | **`f24Rw`** | **Réentraînement final, 20 % de données en plus** | n/a | **0,2139** | **0,213** |
 
-Le tableau complet des finalistes est dans [`docs/solution.md`](docs/solution.md).
+Un tableau plus détaillé, à partir de `f13a`, est dans [`docs/solution.md`](docs/solution.md).
 
 ## La méthode : rien n'est déposé sans avoir été mesuré
 

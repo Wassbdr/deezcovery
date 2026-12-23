@@ -84,7 +84,7 @@ uv run python -m dc.harness score m8 --vs ref_v0      # score local, par scénar
 bash scripts/reproduce_final.sh      # affiche l'ordre des étapes et le script de chacune
 ```
 
-Elle ajoute à la chaîne courte les scoreurs appris, quatre générations de réseaux par liste et le réentraînement final. Elle a demandé deux machines à 2 GPU et environ 14 heures. Les scripts de `scripts/` sont ceux qui ont réellement tourné : ils supposent les données sous `/data/Deezer_Hack/data` (machines AWS) ou `/vol/data` (Modal), à adapter à votre installation. Les outils de lancement des machines (`tools/`) ne sont pas publiés : chaque étape de `scripts/` se lance à la main ou avec n'importe quel ordonnanceur.
+Elle ajoute à la chaîne courte les scoreurs appris, quatre générations de réseaux par liste et le réentraînement final. Elle a demandé deux machines à 2 GPU et environ 14 heures (en-tête de `scripts/reproduce_final.sh`). Les scripts de `scripts/` sont ceux qui ont réellement tourné : ils supposent les données sous `/data/Deezer_Hack/data` (machines AWS) ou `/vol/data` (Modal), à adapter à votre installation. Les outils de lancement des machines (`tools/`) ne sont pas publiés : chaque étape de `scripts/` se lance à la main ou avec n'importe quel ordonnanceur.
 
 ## 3. Génération du CSV de soumission
 

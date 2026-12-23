@@ -59,7 +59,7 @@ Chaque ligne est un finaliste, avec son score sur notre validation (`dev`), sur 
 
 Le réentraînement final n'a pas de score `dev` parce que `dev` a servi à l'entraîner ; `holdout` est resté seul juge.
 
-Le plus gros levier est la famille des réseaux qui lisent toute la liste : +0,0053 sur `dev` entre `f17w3` et `f21`. Le reste est une addition de gains de +0,0005 à +0,0014.
+Le plus gros levier est la famille des réseaux qui lisent toute la liste : +0,0053 sur `dev` entre `f17w3` et `f21`. Le reste est une addition de gains de +0,0004 à +0,0014.
 
 ![Ce qui a fait monter le score](img/05-gains.png)
 
