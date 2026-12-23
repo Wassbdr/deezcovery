@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Final chain. The submitted run is f24Rw (public 0.213); the defaults below build f24Rx (submissions/2026-11-29_f24Rx_refit.csv).
+# Final chain. The submitted run is f24Rw (public 0.213); the defaults below write the f24Rx CSV (submissions/2026-11-29_f24Rx_refit.csv).
 # f24Rx = run f24 (stages 0 to 9 below) with 24 of its networks refitted on rr_train + dev + dev_uniform and the
-# title-only run tb_v3x (stage 10). To rebuild f24 itself: RUN=f24 MODELS="mx_c_b2:1" CSV=submissions/2026-11-29_f24_aug.csv.
+# title-only run tb_v3x (stage 10). To rebuild f24 itself: RUN=f24 MODELS="mx_c_b2:1" TB=tb_v2 CSV=submissions/2026-11-29_f24_aug.csv.
 # The complete refit f24Rw (the six v9h4 networks refitted too, scripts/refit_m2e.sh; holdout 0.2139):
 #   RUN=f24Rw MODELS="mx_full:1" CSV=submissions/2026-11-29_f24Rw_refit.csv bash scripts/reproduce_final.sh csv
 #

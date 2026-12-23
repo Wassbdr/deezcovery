@@ -8,7 +8,7 @@ Tous les scores de cette page ont été mesurés pendant le hackathon, sur les d
 
 ## 1. Le problème
 
-On reçoit le début d'une playlist et il faut proposer les 50 morceaux qui manquent, classés. Le test compte 7 128 playlists réparties en six situations : titre seul, titre + 1 morceau, 5 morceaux sans titre, 10 morceaux sans titre, titre + 10 morceaux, titre + 25 morceaux pris au hasard.
+On reçoit le début d'une playlist et il faut proposer les 50 morceaux qui manquent, classés. Le test compte 7 000 playlists notées, plus 128 de contrôle à part. Les 7 000 se répartissent en six situations : titre seul, titre + 1 morceau, 5 morceaux sans titre, 10 morceaux sans titre, titre + 10 morceaux, titre + 25 morceaux pris au hasard.
 
 Le score est la moyenne harmonique de deux mesures sur les 50 propositions : Recall@50 (combien de bons morceaux sont retrouvés) et NDCG@50 (sont-ils en haut de la liste). Pour apprendre, on dispose d'environ un million de playlists et de 8,3 millions de morceaux.
 
@@ -34,6 +34,8 @@ Deux réglages d'entraînement comptent dans le résultat final :
 - **Réentraînement final** : des réseaux sont réentraînés avec 20 % de playlists étiquetées en plus (`dc/s2_retrain.py`) : 24 pour le run `f24Rx`, puis six de plus pour `f24Rw`, le run déposé (`scripts/reproduce_final.sh`, `scripts/refit_m2e.sh`).
 
 ![L'architecture exacte](img/08-architecture.png)
+
+*Sur cette slide, les réseaux réentraînés ne sont pas les 54 : selon les scripts, 24 pour `f24Rx` et 30 pour `f24Rw`.*
 
 ## 3. Le constat qui a orienté le travail
 
