@@ -13,7 +13,8 @@ Structure, so that generators have something to find: genres -> artists -> album
 a playlist picks a genre (its title is a noisy genre name), then walks: same artist as the previous track (p=0.28),
 the next track of a "genre chain" (sequential signal, p=0.25), a popular track of its genre, or a neighbour genre.
 5 % of playlists copy the prefix of an earlier playlist (near-duplicates). Embeddings = genre centroid + noise,
-missing for 40 % of tracks. Scale (default): 160k playlists, 200k tracks; real data is 1M / 8.3M.
+missing for 40 % of tracks. Scale (default): 160k playlists, 200k tracks, 7,000 test
+playlists (SYN_PLAYLISTS, SYN_TRACKS, SYN_TEST); real data is 1M / 8.3M.
 """
 import os
 import sys
@@ -157,6 +158,15 @@ pq.write_table(pa.table({"pid": pa.array(np.arange(N_PL), pa.int64()), "playlist
 # ---------- test input: 7,000 playlists in the official scenario mix + 128 controls
 TEST_MIX = [(0, True, False, 702), (1, True, False, 682), (5, False, False, 710), (10, False, False, 722),
             (10, True, False, 3500), (25, True, True, 684)]
+if os.environ.get("SYN_TEST"):                             # fewer test playlists (demo.sh), same scenario mix
+    n_test, total = int(os.environ["SYN_TEST"]), sum(m[3] for m in TEST_MIX)
+    share = [m[3] * n_test / total for m in TEST_MIX]
+    count = [int(x) for x in share]
+    for i in sorted(range(len(share)), key=lambda i: count[i] - share[i])[:n_test - sum(count)]:
+        count[i] += 1                                      # largest remainders, so the total is exactly SYN_TEST
+    if min(count) < 10:
+        sys.exit("SYN_TEST is too small: every scenario needs at least 10 playlists (SYN_TEST >= 100)")
+    TEST_MIX = [(*m[:3], c) for m, c in zip(TEST_MIX, count)]
 rows = []
 for k, use_title, rand, n in TEST_MIX:
     pls, titles = make_playlists(n, lambda: max(k + 10, length()))

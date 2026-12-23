@@ -23,10 +23,13 @@ cp -r "$PROJECT/dc" "$PROJECT/evaluate.py" "$PROJECT/validate_submission.py" "$P
 cd "$WORK/data_challenge"
 
 export PYTHONPATH="$PWD" PYTHONUNBUFFERED=1
-export SYN_PLAYLISTS=${SYN_PLAYLISTS:-20000} SYN_TRACKS=${SYN_TRACKS:-30000}
-export SPLIT_SCALE=${SPLIT_SCALE:-0.1}                  # 3,000 training queries and 1,000 dev queries
+export SYN_PLAYLISTS=${SYN_PLAYLISTS:-10000} SYN_TRACKS=${SYN_TRACKS:-15000}
+export SYN_TEST=${SYN_TEST:-700}                        # test playlists (7,000 in the challenge)
+export SPLIT_SCALE=${SPLIT_SCALE:-0.05}                 # 1,500 training queries and 500 dev queries
 export N_CAND=${N_CAND:-100}                            # candidates re-ranked per playlist (500 in the real chain)
 export DC_PROCS=${DC_PROCS:-2} LGB_THREADS=${LGB_THREADS:-2}
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-1} OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1}
+export NUMBA_NUM_THREADS=${NUMBA_NUM_THREADS:-1}        # one thread per process: the demo uses about 2 cores
 
 run() { uv run --frozen --project "$PROJECT" python "$@"; }
 step() { echo; echo "== $1"; }
@@ -53,8 +56,8 @@ run -m dc.feats5 $SETS
 run -m dc.feats6 $SETS
 run -m dc.feats8 $SETS
 step "5/6 LightGBM re-ranker"
-run -m dc.rerank m_lgb_v8 --ver v8 --objective lambdarank --n-train 2500 --n-valid 500 \
-    --lr 0.05 --leaves 63 --min-leaf 50 --rounds 300 --predict dev test
+run -m dc.rerank m_lgb_v8 --ver v8 --objective lambdarank --n-train 1200 --n-valid 300 \
+    --lr 0.05 --leaves 63 --min-leaf 50 --rounds 100 --predict dev test
 run -m dc.compose_run m8 m_lgb_v8 ref_v0 title_only --sets dev test
 run -m dc.harness score m8 --vs ref_v0 --sets dev
 step "6/6 submission CSV, format check, score of the dev split with evaluate.py"
