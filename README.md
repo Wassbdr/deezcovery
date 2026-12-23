@@ -22,7 +22,7 @@ Les scores et les classements ont été mesurés pendant le hackathon, sur les d
 Les deux comptes de la ligne « Code » se vérifient depuis la racine :
 
 ```bash
-git ls-files '*.py' | xargs cat | wc -l              # lignes de Python
+git ls-files '*.py' ':!data_challenge/tests' ':!data_challenge/demo_eval.py' | xargs cat | wc -l   # lignes de Python
 git ls-files data_challenge/scripts | wc -l          # fichiers de scripts/
 ```
 
