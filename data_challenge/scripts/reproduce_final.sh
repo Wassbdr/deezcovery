@@ -10,6 +10,7 @@
 #                                              1,000-candidate tree (ensemble + title-only run), score it on dev
 #   bash scripts/reproduce_final.sh csv        laptop: write and validate the CSV from run f23 (data/runs/f23)
 #
+# Only the plan runs from a fresh clone: `final` and `csv` need the Deezer data and the GPU machines' outputs.
 # The full chain needs the two GPU machines (48 vCPU, 2 x 96 GB GPU each) and about 14 hours; every step below is a
 # committed script, launched with tools/gjob.sh (cwd data_challenge/, venv python, DC_PROCS=40, LGB_THREADS=44).
 # Sets: rr_train (100,000 re-ranker queries), dev, dev_uniform, holdout (10,000 each), test (7,128).
@@ -49,7 +50,7 @@ plan() { cat <<'EOF'
  8  title only    scripts/aws_ste.sh                         title -> e5 sentence embedding -> vote       -> nn_title/ste
                   dc/s5_title3.py feats ..., scripts/s5_v3c.sh    learned re-ranker on title candidates   -> runs/tb_v2
  9  f24           RUN=f24 MODELS="mx_c_b2:1" TB=tb_v2 bash scripts/reproduce_final.sh final   (machine 2)  -> runs/f24
-10  final refit   tools/refit_launch.sh yes-the-user-agreed  (scripts/refit_m1.sh, refit_m2.sh: networks refitted on
+10  final refit   tools/refit_launch.sh  (scripts/refit_m1.sh, refit_m2.sh: networks refitted on
                   rr_train + dev + dev_uniform with dc/s2_retrain.py; two GPUs hold two trainings each at most)
                   scripts/refit_m1_ens2.sh                   machine 1: s2_ensCR = g3BCR x2 + hAC + ycAC + m_lgb_v9h3 -> hub
                   scripts/refit_m2b.sh                       machine 2: mx_c_b2R = s2_g4dA12R x1 + s2_g4bC x1 + s2_m1n_cR x2
@@ -66,10 +67,8 @@ case "${1:-plan}" in
     FIN_RUN=$RUN FIN_REF=${REF:-f23} FIN_MODELS="$MODELS" FIN_TB=$TB bash "$(dirname "$0")/aws2_fin.sh" ;;
   csv)
     cd "$(dirname "$0")/../.."
-    if [ ! -f data/runs/$RUN/test.parquet ]; then                # runs of the final refit hold holdout and test only
-      read -r HOST PORT < <(head -1 ~/.dc_relay)
-      mkdir -p data/runs/$RUN
-      rsync -a -e "ssh -p $PORT -i $HOME/.ssh/dc_hack -o UserKnownHostsFile=$HOME/.ssh/known_hosts_relay -o ConnectTimeout=20" root@$HOST:/vol/out/aws/runs/$RUN/ data/runs/$RUN/
+    if [ ! -f data/runs/$RUN/test.parquet ]; then                # written by the GPU machines, not part of the repo
+      echo "data/runs/$RUN/test.parquet is missing: build the run first (see the plan)." >&2; exit 1
     fi
     R="bash data_challenge/run.sh"
     $R uv run python -m dc.make_csv $RUN data_challenge/$CSV
