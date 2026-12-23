@@ -6,8 +6,10 @@
 #   RUN=f24Rw MODELS="mx_full:1" CSV=submissions/2026-11-29_f24Rw_refit.csv bash scripts/reproduce_final.sh csv
 #
 #   bash scripts/reproduce_final.sh            print the ordered list of steps (what ran, where, how long)
-#   bash scripts/reproduce_final.sh final      machine 2: rebuild run RUN from the stored per-row predictions of the
-#                                              1,000-candidate tree (ensemble + title-only run), score it on dev
+#   bash scripts/reproduce_final.sh final      machine 2: build run RUN from MODELS and TB (stored per-row predictions of
+#                                              the 1,000-candidate tree) on dev, dev_uniform, holdout and test (e.g. f24).
+#                                              Not for the refit runs, predicted on holdout and test only: they come
+#                                              from scripts/refit_m2c.sh (f24Rx) and scripts/refit_m2e.sh (f24Rw)
 #   bash scripts/reproduce_final.sh csv        laptop: write and validate the CSV from run RUN (data/runs/RUN)
 #
 # Only the plan runs from a fresh clone: `final` and `csv` need the Deezer data and the GPU machines' outputs.
