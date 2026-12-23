@@ -14,7 +14,7 @@
 | **Données** | ~1 million de playlists, 8,3 millions de morceaux, 7 128 playlists de test |
 | **Chaîne finale** | 8,3 M morceaux -> 1 000 candidats -> 256 présélectionnés -> 50 proposés |
 | **Modèles** | voisinage de playlists, EASE, 1 + 18 transformers « début -> suite », 12 encodeurs contrastifs, LightGBM `lambdarank`, 54 réseaux par liste |
-| **Validation** | 4 jeux de 10 000 requêtes construits comme le test, bootstrap apparié, contrôle fermé qui a prédit le score public deux fois de suite (0,2133 estimé -> 0,212 obtenu ; 0,2139 estimé -> 0,213 obtenu) |
+| **Validation** | 3 jeux de 10 000 requêtes et un de 5 000, construits comme le test, bootstrap apparié, contrôle fermé qui a prédit le score public deux fois de suite (0,2133 estimé -> 0,212 obtenu ; 0,2139 estimé -> 0,213 obtenu) |
 | **Code** | ~19 000 lignes de Python et 263 scripts produits en 24 h via un pipeline d'agents IA que j'ai conçu et piloté (décisions, validation et arbitrages humains) |
 
 Les scores et les classements ont été mesurés pendant le hackathon, sur les données Deezer. Ces données et les fichiers de résultats ne sont pas dans ce dépôt : on ne peut pas les recalculer ici.
@@ -100,7 +100,7 @@ Le tableau complet des finalistes est dans [`docs/solution.md`](docs/solution.md
 
 ![Rien n'est déposé sans avoir été mesuré](docs/img/06-methode.png)
 
-- **Validation fidèle au test** : base de 865 000 playlists, 100 000 requêtes pour entraîner les re-rangeurs, et quatre jeux de 10 000 requêtes (`dev`, `dev_uniform`, `holdout`, `lock`) qui reproduisent les six scénarios du test ([`split.py`](data_challenge/dc/split.py)).
+- **Validation fidèle au test** : base de 865 000 playlists, 100 000 requêtes pour entraîner les re-rangeurs, trois jeux de 10 000 requêtes (`dev`, `dev_uniform`, `holdout`) et un de 5 000 (`lock`), qui reproduisent les six scénarios du test ([`split.py`](data_challenge/dc/split.py)).
 - **Comparaison appariée** : chaque idée affronte la meilleure chaîne sur les mêmes playlists ; elle est gardée si l'intervalle à 90 % du bootstrap reste au-dessus de zéro ([`harness.py`](data_challenge/dc/harness.py)).
 - **Un contrôle gardé fermé** : `holdout` n'est ouvert qu'une fois par finaliste, jamais pour choisir entre deux idées. Résultat : 0,2133 annoncé pour 0,212 en public, puis 0,2139 pour 0,213.
 - **Une fuite trouvée, non utilisée** : le fichier de test est trié par nombre d'albums distincts de la playlist complète, ce qui trahit une partie des réponses. Je l'ai mesurée (+0,003 sur une chaîne simple) puis écartée : aucun dépôt ne s'en sert.

@@ -1,7 +1,7 @@
 # Data Challenge Deezer × Unaite — équipe Deezcovery (continuation de playlists)
 
 1. **Tâche** : 50 morceaux par playlist de test ; score = moyenne harmonique de NDCG@50 et Recall@50. CSV final : run `f24Rw` (`holdout` 0,2139, 0,213 en public). Scores mesurés pendant le hackathon ; les CSV et les données ne sont pas dans ce dépôt.
-2. **Validation** : les playlists d'entraînement sont découpées en une base (865 000), `rr_train` (100 000 requêtes pour les re-rangeurs), `dev`, `dev_uniform`, `holdout` et `lock` (10 000 chacune, mêmes six scénarios que le test). Un gain est retenu si l'intervalle à 90 % du bootstrap apparié sur `dev` exclut 0, puis confirmé une seule fois sur `holdout` (`dc/harness.py`).
+2. **Validation** : les playlists d'entraînement sont découpées en une base (865 000), `rr_train` (100 000 requêtes pour les re-rangeurs), `dev`, `dev_uniform`, `holdout` (10 000 chacune) et `lock` (5 000), avec les six scénarios du test. Un gain est retenu si l'intervalle à 90 % du bootstrap apparié sur `dev` exclut 0, puis confirmé une seule fois sur `holdout` (`dc/harness.py`).
 3. **Candidats** : les 500 puis les 1 000 meilleurs morceaux du voisinage de playlists (`dc/gen_knn.py`, deux arbres de candidats), décrits par 84 features (`dc/feats*.py`).
 4. **Scoreurs appris sur la base seule** : transformer « début → suite » (`dc/nn_prefix.py`), 18 transformers hybrides moyennés (`dc/s1_prefix.py`), EASE (`dc/ease.py`), encodeurs de playlists par contraste (`explore/cknn2.py`), paires et titre conditionnel (`dc/pairx.py`).
 5. **Empilement** : première passe LightGBM `lambdarank` hors échantillon en 5 plis, puis contexte de liste et rétroaction (`dc/stack_feats.py`, `dc/stack_prf.py`), refait sur quatre générations de scoreurs.
