@@ -37,7 +37,7 @@ Deux réglages d'entraînement comptent dans le résultat final :
 
 ## 3. Le constat qui a orienté le travail
 
-Les bons morceaux manqués sont déjà parmi les candidats ; ils sont mal classés. En bas du top 50 (rangs 41 à 50), 11 % des morceaux proposés sont bons. Hors des candidats, moins de 2 % le sont. Ajouter de nouvelles sources de candidats ne rapportait donc rien : tout l'effort est allé dans l'ordre.
+Les bons morceaux manqués sont déjà parmi les candidats ; ils sont mal classés. En bas du top 50 (rangs 41 à 50), 11 % des morceaux proposés sont bons. Hors des candidats, moins de 2 % le sont (mesures du hackathon, leur détail n'est pas archivé dans le dépôt). Ajouter de nouvelles sources de candidats ne rapportait donc rien : tout l'effort est allé dans l'ordre.
 
 ## 4. Ce qui a fait monter le score
 

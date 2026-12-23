@@ -77,7 +77,7 @@ Pour la fin, des réseaux ont été réentraînés avec 20 % de playlists étiqu
 
 ![Le bon morceau est déjà dans la liste. Il est mal classé.](docs/img/04-constat.png)
 
-Aux rangs 41 à 50 de notre liste, 11 % des morceaux proposés sont bons ; hors de nos candidats, moins de 2 %. Chercher de nouvelles sources de candidats ne rapportait presque rien : tout l'effort est allé dans le **classement**.
+Aux rangs 41 à 50 de notre liste, 11 % des morceaux proposés sont bons ; hors de nos candidats, moins de 2 % (mesures du hackathon, leur détail n'est pas archivé dans le dépôt). Chercher de nouvelles sources de candidats ne rapportait presque rien : tout l'effort est allé dans le **classement**.
 
 ## De 0,172 à 0,213, un dépôt par heure
 
