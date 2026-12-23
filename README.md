@@ -71,7 +71,7 @@ Une seule soumission par heure était autorisée : chaque dépôt devait être m
 | **5. Mélange** | Moyenne des positions de rang de 54 réseaux et d'un LightGBM, sur les deux arbres de candidats. | [`s2_map.py`](data_challenge/dc/s2_map.py), [`s2_mix.py`](data_challenge/dc/s2_mix.py) |
 | **À part : titre seul** | 10 % du test sans aucun morceau : LightGBM dédié sur titre exact, mots, n-grammes, embeddings de phrase. | [`s5_title3.py`](data_challenge/dc/s5_title3.py), [`scout_title_emb.py`](data_challenge/dc/scout_title_emb.py) |
 
-Pour le dernier dépôt, 24 réseaux ont été réentraînés avec 20 % de playlists étiquetées en plus ([`s2_retrain.py`](data_challenge/dc/s2_retrain.py)).
+Pour la fin, des réseaux ont été réentraînés avec 20 % de playlists étiquetées en plus ([`s2_retrain.py`](data_challenge/dc/s2_retrain.py)) : 24 pour le run `f24Rx`, puis six de plus pour `f24Rw`, le run déposé ([`reproduce_final.sh`](data_challenge/scripts/reproduce_final.sh)).
 
 ## Le constat qui a tout orienté
 

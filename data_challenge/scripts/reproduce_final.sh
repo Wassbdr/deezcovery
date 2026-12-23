@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Reproduce the retained CSV (run f24Rx -> submissions/2026-11-29_f24Rx_refit.csv).
+# Final chain. The submitted run is f24Rw (public 0.213); the defaults below build f24Rx (submissions/2026-11-29_f24Rx_refit.csv).
 # f24Rx = run f24 (stages 0 to 9 below) with 24 of its networks refitted on rr_train + dev + dev_uniform and the
 # title-only run tb_v3x (stage 10). To rebuild f24 itself: RUN=f24 MODELS="mx_c_b2:1" CSV=submissions/2026-11-29_f24_aug.csv.
 # The complete refit f24Rw (the six v9h4 networks refitted too, scripts/refit_m2e.sh; holdout 0.2139):
 #   RUN=f24Rw MODELS="mx_full:1" CSV=submissions/2026-11-29_f24Rw_refit.csv bash scripts/reproduce_final.sh csv
 #
 #   bash scripts/reproduce_final.sh            print the ordered list of steps (what ran, where, how long)
-#   bash scripts/reproduce_final.sh final      machine 2: rebuild run f23 from the stored per-row predictions of the
+#   bash scripts/reproduce_final.sh final      machine 2: rebuild run RUN from the stored per-row predictions of the
 #                                              1,000-candidate tree (ensemble + title-only run), score it on dev
-#   bash scripts/reproduce_final.sh csv        laptop: write and validate the CSV from run f23 (data/runs/f23)
+#   bash scripts/reproduce_final.sh csv        laptop: write and validate the CSV from run RUN (data/runs/RUN)
 #
 # Only the plan runs from a fresh clone: `final` and `csv` need the Deezer data and the GPU machines' outputs.
 # The full chain needs the two GPU machines (48 vCPU, 2 x 96 GB GPU each) and about 14 hours; every step below is a
@@ -56,8 +56,10 @@ plan() { cat <<'EOF'
                   scripts/refit_m2b.sh                       machine 2: mx_c_b2R = s2_g4dA12R x1 + s2_g4bC x1 + s2_m1n_cR x2
                   dc/s5_xfeat.py, scripts/s5_x.sh            title-only re-ranker with the learned scores -> runs/tb_v3x
                   scripts/refit_m2c.sh                       run f24Rx (holdout and test only), sent to the hub
+                  scripts/refit_m2e.sh                       run f24Rw, the submitted one: the six v9h4 networks
+                                                             refitted too -> mx_full
                   bash scripts/finalist_refit.sh f24Rx f24   (laptop)  one holdout opening against f24, CSV, validation
-                  bash scripts/reproduce_final.sh csv        (laptop)     -> the CSV, validated
+                  bash scripts/reproduce_final.sh csv        (laptop)     -> the f24Rx CSV, validated (f24Rw: see the header)
 EOF
 }
 

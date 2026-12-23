@@ -31,7 +31,7 @@ Les chemins sont relatifs à `data_challenge/`.
 Deux réglages d'entraînement comptent dans le résultat final :
 
 - **Masquage de candidats** : pendant l'apprentissage, la moitié des candidats de chaque liste est cachée au hasard (`dc/s2_reaug.py`).
-- **Réentraînement final** : pour le dernier dépôt, 24 des réseaux sont réentraînés avec 20 % de playlists étiquetées en plus (`dc/s2_retrain.py`).
+- **Réentraînement final** : des réseaux sont réentraînés avec 20 % de playlists étiquetées en plus (`dc/s2_retrain.py`) : 24 pour le run `f24Rx`, puis six de plus pour `f24Rw`, le run déposé (`scripts/reproduce_final.sh`, `scripts/refit_m2e.sh`).
 
 ![L'architecture exacte](img/08-architecture.png)
 
