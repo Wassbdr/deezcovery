@@ -20,6 +20,8 @@ from dc.common import BASE, CACHE, DATA, SCEN, SCEN_ID, VAL, log
 
 SEED = 20261128
 SIZES = [("lock", 5000, 10), ("holdout", 10000, 10), ("dev", 10000, 10), ("rr_train", 30000, 10), ("dev_uniform", 10000, 0)]
+if os.environ.get("SPLIT_SCALE"):                          # smaller sets for demo.sh on synthetic data
+    SIZES = [(s, int(n * float(os.environ["SPLIT_SCALE"])), m) for s, n, m in SIZES]
 TEST = DATA / "playlists/test-input/playlists_test_input-000000000000.parquet"
 TEST_CTRL = DATA / "playlists/test-input/playlists_test_input-controls-v1.parquet"
 TRAIN_CTRL = DATA / "playlists/train/playlists_train-controls-v1.parquet"
