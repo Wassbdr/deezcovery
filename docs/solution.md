@@ -2,7 +2,7 @@
 
 Wassim Badraoui, équipe Deezcovery, hackathon Deezer × Unaite des 28 et 29 novembre 2026.
 
-**Résultat : 1er du leaderboard public à la clôture (0,213 : NDCG@50 0,259, Recall@50 0,181, devant 0,211 et 0,210), et 2e au classement final** (seul sur la piste Data Challenge, équipe Deezcovery de 3).
+**Résultat : 1er du leaderboard public à la clôture (0,213 : NDCG@50 0,259, Recall@50 0,181, devant 0,211 et 0,210)** (seul sur la piste Data Challenge, équipe Deezcovery de 3).
 
 Tous les scores de cette page ont été mesurés pendant le hackathon, sur les données Deezer. Ni ces données ni les fichiers de résultats ne sont dans le dépôt : ils ne sont pas reproductibles ici.
 

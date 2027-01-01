@@ -1,7 +1,7 @@
 # Deezcovery : continuation de playlists
 
 > **In English:** code for the Deezer x Unaite Data Challenge (Paris, November 2026): guess the 50 tracks that continue a playlist.
-> A candidate generator and a stack of re-rankers. 1st on the public leaderboard at closing time (0.213), 2nd in the final ranking.
+> A candidate generator and a stack of re-rankers. 1st on the public leaderboard at closing time (0.213).
 > Deezer data is not included; `bash data_challenge/demo.sh` runs a reduced chain on synthetic data. The rest of this page is in French.
 
 ![Deviner les 50 morceaux qui manquent : 0,213, 1er du public à la clôture](docs/img/01-titre.png)
@@ -12,7 +12,7 @@
 
 | | |
 |---|---|
-| **Résultat** | **1er du leaderboard public à la clôture (0,213 : NDCG@50 0,259, Recall@50 0,181), 2e au classement final** |
+| **Résultat** | **1er du leaderboard public à la clôture (0,213 : NDCG@50 0,259, Recall@50 0,181)** |
 | **Données** | ~1 million de playlists, 8,3 millions de morceaux, 7 128 playlists de test (7 000 notées et 128 de contrôle) |
 | **Chaîne finale** | 8,3 M morceaux -> 1 000 candidats -> 256 présélectionnés -> 50 proposés |
 | **Modèles** | voisinage de playlists, EASE, 1 + 18 transformers « début -> suite », 12 encodeurs contrastifs, LightGBM `lambdarank`, 54 réseaux par liste |
