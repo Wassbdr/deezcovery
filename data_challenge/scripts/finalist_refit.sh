@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # Laptop: measure the final refit (run f23R, networks retrained on rr_train + dev + dev_uniform; holdout and test only)
 # against the retained run f23 with ONE opening of holdout, then write and validate its CSV. dev cannot judge it.
 # Only after an explicit go for the refit.
 #   bash scripts/finalist_refit.sh [run, default f23R] [reference, default f23]
 set -e
 RUN=${1:-f24R}; REF=${2:-f24}
-D=/home/wass/track2/Deezer_Hack; cd $D
+D=$DC_ROOT; cd $D
 R="bash $D/data_challenge/run.sh"
 read -r HOST PORT < <(head -1 ~/.dc_relay)
 SSH="ssh -p $PORT -i $HOME/.ssh/dc_hack -o UserKnownHostsFile=$HOME/.ssh/known_hosts_relay -o StrictHostKeyChecking=yes -o ConnectTimeout=20"

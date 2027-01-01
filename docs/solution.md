@@ -2,11 +2,13 @@
 
 Wassim Badraoui, équipe Deezcovery, hackathon Deezer × Unaite des 28 et 29 novembre 2026.
 
-**Résultat : 1er du leaderboard public à la clôture (0,213 : NDCG@50 0,259, Recall@50 0,181, devant 0,211 et 0,210), et 2e au classement final** (seul sur la piste Data Challenge, équipe Deezcovery de 3).
+**Résultat : 1er du leaderboard public à la clôture (0,213 : NDCG@50 0,259, Recall@50 0,181, devant 0,211 et 0,210)** (seul sur la piste Data Challenge, équipe Deezcovery de 3).
+
+Tous les scores de cette page ont été mesurés pendant le hackathon, sur les données Deezer. Ni ces données ni les fichiers de résultats ne sont dans le dépôt : ils ne sont pas reproductibles ici.
 
 ## 1. Le problème
 
-On reçoit le début d'une playlist et il faut proposer les 50 morceaux qui manquent, classés. Le test compte 7 128 playlists réparties en six situations : titre seul, titre + 1 morceau, 5 morceaux sans titre, 10 morceaux sans titre, titre + 10 morceaux, titre + 25 morceaux pris au hasard.
+On reçoit le début d'une playlist et il faut proposer les 50 morceaux qui manquent, classés. Le test compte 7 000 playlists notées, plus 128 de contrôle à part. Les 7 000 se répartissent en six situations : titre seul, titre + 1 morceau, 5 morceaux sans titre, 10 morceaux sans titre, titre + 10 morceaux, titre + 25 morceaux pris au hasard.
 
 Le score est la moyenne harmonique de deux mesures sur les 50 propositions : Recall@50 (combien de bons morceaux sont retrouvés) et NDCG@50 (sont-ils en haut de la liste). Pour apprendre, on dispose d'environ un million de playlists et de 8,3 millions de morceaux.
 
@@ -29,13 +31,15 @@ Les chemins sont relatifs à `data_challenge/`.
 Deux réglages d'entraînement comptent dans le résultat final :
 
 - **Masquage de candidats** : pendant l'apprentissage, la moitié des candidats de chaque liste est cachée au hasard (`dc/s2_reaug.py`).
-- **Réentraînement final** : pour le dernier dépôt, 24 des réseaux sont réentraînés avec 20 % de playlists étiquetées en plus (`dc/s2_retrain.py`).
+- **Réentraînement final** : des réseaux sont réentraînés avec 20 % de playlists étiquetées en plus (`dc/s2_retrain.py`) : 24 pour le run `f24Rx`, puis six de plus pour `f24Rw`, le run déposé (`scripts/reproduce_final.sh`, `scripts/refit_m2e.sh`).
 
 ![L'architecture exacte](img/08-architecture.png)
 
+*Sur cette slide, les réseaux réentraînés ne sont pas les 54 : selon les scripts, 24 pour `f24Rx` et 30 pour `f24Rw`.*
+
 ## 3. Le constat qui a orienté le travail
 
-Les bons morceaux manqués sont déjà parmi les candidats ; ils sont mal classés. En bas du top 50 (rangs 41 à 50), 11 % des morceaux proposés sont bons. Hors des candidats, moins de 2 % le sont. Ajouter de nouvelles sources de candidats ne rapportait donc rien : tout l'effort est allé dans l'ordre.
+Les bons morceaux manqués sont déjà parmi les candidats ; ils sont mal classés. En bas du top 50 (rangs 41 à 50), 11 % des morceaux proposés sont bons. Hors des candidats, moins de 2 % le sont (mesures du hackathon, leur détail n'est pas archivé dans le dépôt). Ajouter de nouvelles sources de candidats ne rapportait donc rien : tout l'effort est allé dans l'ordre.
 
 ## 4. Ce qui a fait monter le score
 
@@ -57,7 +61,7 @@ Chaque ligne est un finaliste, avec son score sur notre validation (`dev`), sur 
 
 Le réentraînement final n'a pas de score `dev` parce que `dev` a servi à l'entraîner ; `holdout` est resté seul juge.
 
-Le plus gros levier est la famille des réseaux qui lisent toute la liste : +0,0053 sur `dev` entre `f17w3` et `f21`. Le reste est une addition de gains de +0,0005 à +0,0014.
+Le plus gros levier est la famille des réseaux qui lisent toute la liste : +0,0053 sur `dev` entre `f17w3` et `f21`. Le reste est une addition de gains de +0,0004 à +0,0014.
 
 ![Ce qui a fait monter le score](img/05-gains.png)
 
@@ -77,12 +81,14 @@ Ces pistes ont été testées avec la même méthode et n'ont rien apporté de s
 
 ## 6. Comment les gains ont été validés
 
-- **Découpage** : les playlists d'entraînement sont séparées en une base (865 000), un jeu d'entraînement des re-rangeurs (100 000 requêtes) et quatre jeux de 10 000 requêtes construits comme le test : `dev`, `dev_uniform`, `holdout` et `lock`.
+- **Découpage** : les playlists d'entraînement sont séparées en une base (865 000), un jeu d'entraînement des re-rangeurs (100 000 requêtes), trois jeux de 10 000 requêtes (`dev`, `dev_uniform`, `holdout`) et un de 5 000 (`lock`), construits comme le test.
 - **Comparaison appariée** : chaque idée est comparée à la meilleure chaîne sur les mêmes playlists. Elle est gardée si l'intervalle à 90 % du gain reste au-dessus de zéro (`dc/harness.py`).
-- **Jeu de contrôle** : `holdout` n'est ouvert qu'une fois par finaliste, jamais pour choisir entre deux idées.
+- **Jeu de contrôle** : `holdout` n'est ouvert qu'une fois par finaliste. Les variantes du réentraînement final ont été départagées sur `holdout`, faute de `dev` (il servait à l'entraînement) : 0,2139 peut donc être légèrement optimiste. Le score public obtenu, 0,213, reste la mesure indépendante.
 - **Vérification a posteriori** : le jeu de contrôle a prédit le score public deux fois de suite (0,2133 estimé -> 0,212 obtenu ; 0,2139 estimé -> 0,213 obtenu).
 
 ![La méthode](img/06-methode.png)
+
+*Slide présentée au hackathon. Une exception : les variantes du réentraînement final ont été départagées sur ce jeu.*
 
 ## 7. Une fuite trouvée et non utilisée
 

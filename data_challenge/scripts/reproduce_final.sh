@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
-# Reproduce the retained CSV (run f24Rx -> submissions/2026-11-29_f24Rx_refit.csv).
+# Final chain. The submitted run is f24Rw (public 0.213); the defaults below write the f24Rx CSV (submissions/2026-11-29_f24Rx_refit.csv).
 # f24Rx = run f24 (stages 0 to 9 below) with 24 of its networks refitted on rr_train + dev + dev_uniform and the
-# title-only run tb_v3x (stage 10). To rebuild f24 itself: RUN=f24 MODELS="mx_c_b2:1" CSV=submissions/2026-11-29_f24_aug.csv.
+# title-only run tb_v3x (stage 10). To rebuild f24 itself: RUN=f24 MODELS="mx_c_b2:1" TB=tb_v2 CSV=submissions/2026-11-29_f24_aug.csv.
 # The complete refit f24Rw (the six v9h4 networks refitted too, scripts/refit_m2e.sh; holdout 0.2139):
 #   RUN=f24Rw MODELS="mx_full:1" CSV=submissions/2026-11-29_f24Rw_refit.csv bash scripts/reproduce_final.sh csv
 #
 #   bash scripts/reproduce_final.sh            print the ordered list of steps (what ran, where, how long)
-#   bash scripts/reproduce_final.sh final      machine 2: rebuild run f23 from the stored per-row predictions of the
-#                                              1,000-candidate tree (ensemble + title-only run), score it on dev
-#   bash scripts/reproduce_final.sh csv        laptop: write and validate the CSV from run f23 (data/runs/f23)
+#   bash scripts/reproduce_final.sh final      machine 2: build run RUN from MODELS and TB (stored per-row predictions of
+#                                              the 1,000-candidate tree) on dev, dev_uniform, holdout and test (e.g. f24).
+#                                              Not for the refit runs, predicted on holdout and test only: they come
+#                                              from scripts/refit_m2c.sh (f24Rx) and scripts/refit_m2e.sh (f24Rw)
+#   bash scripts/reproduce_final.sh csv        laptop: write and validate the CSV from run RUN (data/runs/RUN)
 #
+# Only the plan runs from a fresh clone: `final` and `csv` need the Deezer data and the GPU machines' outputs.
 # The full chain needs the two GPU machines (48 vCPU, 2 x 96 GB GPU each) and about 14 hours; every step below is a
 # committed script, launched with tools/gjob.sh (cwd data_challenge/, venv python, DC_PROCS=40, LGB_THREADS=44).
 # Sets: rr_train (100,000 re-ranker queries), dev, dev_uniform, holdout (10,000 each), test (7,128).
@@ -49,14 +52,16 @@ plan() { cat <<'EOF'
  8  title only    scripts/aws_ste.sh                         title -> e5 sentence embedding -> vote       -> nn_title/ste
                   dc/s5_title3.py feats ..., scripts/s5_v3c.sh    learned re-ranker on title candidates   -> runs/tb_v2
  9  f24           RUN=f24 MODELS="mx_c_b2:1" TB=tb_v2 bash scripts/reproduce_final.sh final   (machine 2)  -> runs/f24
-10  final refit   tools/refit_launch.sh yes-the-user-agreed  (scripts/refit_m1.sh, refit_m2.sh: networks refitted on
+10  final refit   tools/refit_launch.sh  (scripts/refit_m1.sh, refit_m2.sh: networks refitted on
                   rr_train + dev + dev_uniform with dc/s2_retrain.py; two GPUs hold two trainings each at most)
                   scripts/refit_m1_ens2.sh                   machine 1: s2_ensCR = g3BCR x2 + hAC + ycAC + m_lgb_v9h3 -> hub
                   scripts/refit_m2b.sh                       machine 2: mx_c_b2R = s2_g4dA12R x1 + s2_g4bC x1 + s2_m1n_cR x2
                   dc/s5_xfeat.py, scripts/s5_x.sh            title-only re-ranker with the learned scores -> runs/tb_v3x
                   scripts/refit_m2c.sh                       run f24Rx (holdout and test only), sent to the hub
+                  scripts/refit_m2e.sh                       run f24Rw, the submitted one: the six v9h4 networks
+                                                             refitted too -> mx_full
                   bash scripts/finalist_refit.sh f24Rx f24   (laptop)  one holdout opening against f24, CSV, validation
-                  bash scripts/reproduce_final.sh csv        (laptop)     -> the CSV, validated
+                  bash scripts/reproduce_final.sh csv        (laptop)     -> the f24Rx CSV, validated (f24Rw: see the header)
 EOF
 }
 
@@ -66,10 +71,8 @@ case "${1:-plan}" in
     FIN_RUN=$RUN FIN_REF=${REF:-f23} FIN_MODELS="$MODELS" FIN_TB=$TB bash "$(dirname "$0")/aws2_fin.sh" ;;
   csv)
     cd "$(dirname "$0")/../.."
-    if [ ! -f data/runs/$RUN/test.parquet ]; then                # runs of the final refit hold holdout and test only
-      read -r HOST PORT < <(head -1 ~/.dc_relay)
-      mkdir -p data/runs/$RUN
-      rsync -a -e "ssh -p $PORT -i $HOME/.ssh/dc_hack -o UserKnownHostsFile=$HOME/.ssh/known_hosts_relay -o ConnectTimeout=20" root@$HOST:/vol/out/aws/runs/$RUN/ data/runs/$RUN/
+    if [ ! -f data/runs/$RUN/test.parquet ]; then                # written by the GPU machines, not part of the repo
+      echo "data/runs/$RUN/test.parquet is missing: build the run first (see the plan)." >&2; exit 1
     fi
     R="bash data_challenge/run.sh"
     $R uv run python -m dc.make_csv $RUN data_challenge/$CSV

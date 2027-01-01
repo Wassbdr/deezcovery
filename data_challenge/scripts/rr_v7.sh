@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # Generators cf (FAISS on collaborative embeddings) and knn_K1000_a2 at full size, features v7, train, compare with v6.
 set -e
-R="bash /home/wass/track2/Deezer_Hack/data_challenge/run.sh"
-touch /home/wass/track2/Deezer_Hack/data/.heavy.lock
-trap 'rm -f /home/wass/track2/Deezer_Hack/data/.heavy.lock' EXIT
+R="bash $DC_ROOT/data_challenge/run.sh"
+touch $DC_ROOT/data/.heavy.lock
+trap 'rm -f $DC_ROOT/data/.heavy.lock' EXIT
 $R env DC_PROCS=5 uv run python -m dc.gen_cf
 $R uv run python -m dc.gen_knn K1000_a2
 $R uv run python -m dc.feats7 rr_train dev dev_uniform holdout test

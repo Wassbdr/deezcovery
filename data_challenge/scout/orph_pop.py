@@ -1,6 +1,7 @@
 """S1 step (b): who are the metadata 'orphans'? Excludes control files explicitly."""
+from pathlib import Path
 import duckdb
-D = "/home/wass/track2/Deezer_Hack/data"
+D = str(Path(__file__).resolve().parents[2] / "data")
 con = duckdb.connect(); con.sql("SET memory_limit='2GB'; SET threads=4")
 con.sql(f"CREATE TABLE md AS SELECT song_id, artist_id, album_id, popularity_rank pr, len(collaborative_embedding)>0 has_cf, lyrics_id IS NOT NULL has_ly FROM read_parquet('{D}/tracks/tracks_metadata-part-*.parquet')")
 con.sql(f"CREATE TABLE tr AS SELECT song_id FROM read_parquet('{D}/cache/tracks_dict.parquet')")

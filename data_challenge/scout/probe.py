@@ -1,5 +1,6 @@
+from pathlib import Path
 import pyarrow.parquet as pq, numpy as np
-D="/home/wass/track2/Deezer_Hack/data"
+D = str(Path(__file__).resolve().parents[2] / "data")
 for f in ["cache/tracks_dict.parquet","val/dev.parquet","val/dev_hidden.parquet","val/test.parquet"]:
     t=pq.ParquetFile(f"{D}/{f}"); print(f, t.metadata.num_rows, t.schema_arrow)
 t=pq.read_table(f"{D}/val/test.parquet").slice(0,3).to_pylist(); print(t)

@@ -27,6 +27,10 @@ deezcovery/
 
 Tout ce que la chaîne produit s'écrit sous `data/` (ignoré par git).
 
+## Sans les données : la démo
+
+`bash data_challenge/demo.sh` rejoue la chaîne courte en réduit sur des données synthétiques (voir le [README](../README.md#démarrage-rapide)). Son score ne dit rien de la qualité sur de vraies playlists.
+
 ## 1. Prétraitement
 
 ```bash
@@ -45,7 +49,7 @@ uv run python -m dc.build_scale
 
 ### Chaîne courte : candidats, signaux, LightGBM
 
-Elle tourne sur une seule machine sans GPU, avec beaucoup de mémoire vive. Un mélange de ce modèle a obtenu 0,198 au classement public.
+Elle tourne sur une seule machine sans GPU, avec beaucoup de mémoire vive. Un mélange de ce modèle a obtenu 0,198 au classement public (mesuré pendant le hackathon, non reproductible sans les données).
 
 ```bash
 # depuis data_challenge/, PYTHONPATH=$PWD
@@ -80,17 +84,18 @@ uv run python -m dc.harness score m8 --vs ref_v0      # score local, par scénar
 bash scripts/reproduce_final.sh      # affiche l'ordre des étapes et le script de chacune
 ```
 
-Elle ajoute à la chaîne courte les scoreurs appris, quatre générations de réseaux par liste et le réentraînement final. Elle a demandé deux machines à 2 GPU et environ 14 heures. Les scripts de `scripts/` sont ceux qui ont réellement tourné : ils supposent les données sous `/data/Deezer_Hack/data` (machines AWS) ou `/vol/data` (Modal), à adapter à votre installation. Les outils de lancement des machines (`tools/`) ne sont pas publiés : chaque étape de `scripts/` se lance à la main ou avec n'importe quel ordonnanceur.
+Elle ajoute à la chaîne courte les scoreurs appris, quatre générations de réseaux par liste et le réentraînement final. Elle a demandé deux machines à 2 GPU et environ 14 heures (en-tête de `scripts/reproduce_final.sh`). Les scripts de `scripts/` sont ceux qui ont réellement tourné : ils supposent les données sous `/data/Deezer_Hack/data` (machines AWS) ou `/vol/data` (Modal), à adapter à votre installation. Les outils de lancement des machines (`tools/`) ne sont pas publiés : chaque étape de `scripts/` se lance à la main ou avec n'importe quel ordonnanceur.
 
 ## 3. Génération du CSV de soumission
 
 ```bash
 # depuis data_challenge/, PYTHONPATH=$PWD ; « m8 » est le run produit par la chaîne courte
+mkdir -p submissions
 uv run python -m dc.make_csv m8 submissions/ma_soumission.csv
 uv run python validate_submission.py submissions/ma_soumission.csv
 ```
 
-Pour le dépôt final, le run s'appelle `f24Rw` : `uv run python -m dc.make_csv f24Rw submissions/2026-11-29_f24Rw_refit.csv`.
+Pour le dépôt final, le run s'appelle `f24Rw` : `mkdir -p submissions && uv run python -m dc.make_csv f24Rw submissions/2026-11-29_f24Rw_refit.csv`.
 
 ## À savoir
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # Laptop: bring back runs produced on the GPU machine (sent to /out/aws/runs through the relay) into data/runs/,
 # then check that the tree's rebuild of f11 (f11t) proposes the same test tracks as the f11 that was submitted.
 #   bash scripts/pull_aws_runs.sh <run> [<run> ...]
 export PATH="$HOME/.local/bin:$PATH"
-D=/home/wass/track2/Deezer_Hack/data
-cd /home/wass/track2/Deezer_Hack/data_challenge
+D=$DC_ROOT/data
+cd $DC_ROOT/data_challenge
 for R in "$@"; do
   rm -rf "$D/runs/$R.tmp"; mkdir -p "$D/runs/$R.tmp"
   uv run --with modal modal volume get --force deezcovery-dc "/out/aws/runs/$R" "$D/runs/$R.tmp/" 2>&1 | tr '\r' '\n' | grep -iE 'error|not found'

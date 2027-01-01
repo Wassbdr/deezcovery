@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # Seed the private Modal volume with the compact inputs of the pipeline (team-approved on 28/11 18:45), smallest
 # and most urgent first; the 1 GB embedding matrix goes last. Files are gzip-compressed, cut in 30 MB pieces and
 # each piece is retried (slow, unstable uplink). Re-running skips pieces already there. `.gz.NNN` on the volume.
 export PATH="$HOME/.local/bin:$PATH"
-cd /home/wass/track2/Deezer_Hack/data_challenge
+cd $DC_ROOT/data_challenge
 M="uv run --with modal modal"
-D=/home/wass/track2/Deezer_Hack/data
+D=$DC_ROOT/data
 TMP=$(mktemp -d)
 HAVE=$($M volume ls deezcovery-dc /seed2 2>/dev/null)
 for F in val/ctrl_full.npz val/heldout_pids.npy val/dev.parquet val/dev_hidden.parquet val/dev_uniform.parquet \

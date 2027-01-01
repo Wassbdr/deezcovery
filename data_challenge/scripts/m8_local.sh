@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
+DC_ROOT="${DC_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"   # repository root
 # Bring back the models trained on Modal (100,000-query rr_train) and score them on the laptop's own v8 features
 # (same candidates and rows as every local model, so they blend with them), against f9 (submitted).
 #   bash scripts/m8_local.sh pull m_lgb_v8b [m_lgb_v8 ...]     download + predict + score each one alone (run m8l_<name>)
 #   bash scripts/m8_local.sh blend <run> name:w [name:w ...]   blend, compose with the reference on title-only, score vs f9
 set -e
 export PATH="$HOME/.local/bin:$PATH"
-R="bash /home/wass/track2/Deezer_Hack/data_challenge/run.sh"
-D=/home/wass/track2/Deezer_Hack/data
+R="bash $DC_ROOT/data_challenge/run.sh"
+D=$DC_ROOT/data
 S="dev dev_uniform holdout test"
-cd /home/wass/track2/Deezer_Hack/data_challenge
+cd $DC_ROOT/data_challenge
 CMD=$1; shift
 if [ "$CMD" = pull ]; then
   for M in "$@"; do
