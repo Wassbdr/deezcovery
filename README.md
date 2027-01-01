@@ -8,7 +8,7 @@
 
 *Sur cette image, « score public final » veut dire le dernier score du classement public, à la clôture. Le classement final est un autre classement.*
 
-**Data Challenge du hackathon Deezer x Unaite (Paris, 28-29 novembre 2026).** On voit le début d'une playlist, il faut deviner les 50 morceaux qui suivent, classés. Seul sur la piste Data Challenge (au sein d'une équipe Deezcovery de 3), je suis passé en 24 heures d'une première soumission à 0,172 à **1er du leaderboard public à la clôture (0,213, devant 0,211 et 0,210), et 2e au classement final**.
+**Data Challenge du hackathon Deezer x Unaite (Paris, 28-29 novembre 2026).** On voit le début d'une playlist, il faut deviner les 50 morceaux qui suivent, classés. Seul sur la piste Data Challenge (au sein d'une équipe Deezcovery de 3), je suis passé en 24 heures d'une première soumission à 0,172 à **1er du leaderboard public à la clôture (0,213, devant 0,211 et 0,210)**.
 
 | | |
 |---|---|
